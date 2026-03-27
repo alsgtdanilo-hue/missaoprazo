@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Controle das Missões</title>
+    <meta name="theme-color" content="#f9f6f0">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+<div id="app-container">
+
+    <!-- VIEW: HOME -->
+    <main id="view-home" class="view active">
+        <header class="home-header">
+            <div>
+                <h1 class="logo">Missão Prazo</h1>
+                <p class="subtitle">O seu foco acadêmico</p>
+            </div>
+            <button class="icon-btn" aria-label="Notificações">
+                <i class="ph-thin ph-bell"></i>
+            </button>
+        </header>
+
+        <section class="summary">
+            <h2 class="summary-title">RESUMO DIÁRIO</h2>
+            <h3 class="summary-headline">Você tem <span class="highlight" id="today-count">0 atividades</span> vencendo hoje!</h3>
+        </section>
+
+        <section class="filters-container">
+            <div class="filters" id="category-filters">
+                <button class="chip active" data-filter="all">Todos</button>
+                <button class="chip" data-filter="Fórum">Fórum</button>
+                <button class="chip" data-filter="Trabalho">Trabalho</button>
+                <button class="chip" data-filter="Prova">Prova</button>
+                <button class="chip" data-filter="Outros">Outros</button>
+            </div>
+            <div class="sort-dropdown">
+                <button class="icon-text-btn">
+                    <i class="ph-thin ph-sort-ascending"></i> Mais Próximos
+                </button>
+            </div>
+        </section>
+
+        <section class="activities-list" id="activities-list">
+            <!-- Cards will be injected here by JS -->
+        </section>
+
+        <div class="fab-container">
+            <button class="fab" onclick="app.navigate('form')" aria-label="Nova Atividade">
+                <i class="ph-thin ph-plus"></i> <span class="fab-text">Nova Atividade</span>
+            </button>
+        </div>
+
+        <footer class="app-footer">
+            <p>&copy; 2026 Al Sgt Danilo/196Cia-TA. Todos os direitos reservados.</p>
+        </footer>
+    </main>
+
+
+    <!-- VIEW: FORM (CREATE / EDIT) -->
+    <main id="view-form" class="view">
+        <header class="page-header">
+            <button class="icon-btn back-btn" onclick="app.navigate('home')">
+                <i class="ph-thin ph-arrow-left"></i>
+            </button>
+            <h2 id="form-title">Nova Atividade</h2>
+            <div style="width: 40px;"></div> <!-- spacer -->
+        </header>
+
+        <form id="activity-form" class="content-padding">
+            <input type="hidden" id="task-id">
+            
+            <div class="input-group">
+                <label for="task-title">Título da Atividade</label>
+                <input type="text" id="task-title" placeholder="Ex: Fórum de Ética" required>
+            </div>
+
+            <div class="input-group">
+                <label for="task-type">Tipo</label>
+                <div class="select-wrapper">
+                    <select id="task-type" required>
+                        <option value="" disabled selected>Selecione uma categoria</option>
+                        <option value="Fórum">Fórum</option>
+                        <option value="Trabalho">Trabalho Acadêmico</option>
+                        <option value="Prova">Prova/Exame</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                    <i class="ph-thin ph-caret-down select-icon"></i>
+                </div>
+            </div>
+
+            <div class="input-row">
+                <div class="input-group half">
+                    <label for="task-date">Data Final</label>
+                    <input type="date" id="task-date" required>
+                </div>
+                <div class="input-group half">
+                    <label for="task-time">Horário limite</label>
+                    <input type="time" id="task-time" value="23:59" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="task-obs">Observações (opcional)</label>
+                <textarea id="task-obs" rows="4" placeholder="Adicione links, detalhes da missão..."></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary" id="save-btn">Salvar Missão</button>
+            </div>
+        </form>
+    </main>
+
+
+    <!-- VIEW: DETAILS -->
+    <main id="view-details" class="view">
+        <header class="page-header">
+            <button class="icon-btn back-btn" onclick="app.navigate('home')">
+                <i class="ph-thin ph-arrow-left"></i>
+            </button>
+            <div class="tag-category" id="detail-tag">Categoria</div>
+            <div style="width: 40px;"></div> <!-- spacer -->
+        </header>
+
+        <div class="content-padding">
+            <h1 class="detail-title" id="detail-title">Nome da Atividade</h1>
+
+            <div class="deadline-box" id="detail-deadline-box">
+                <p class="deadline-sub">PRAZO DE ENTREGA</p>
+                <h2 class="deadline-highlight" id="detail-countdown">Vence em X dias</h2>
+                <p class="deadline-exact" id="detail-exact-date">Data Final: DD de Mês, HH:MM</p>
+                
+                <div class="progress-container">
+                    <div class="progress-labels">
+                        <span>Tempo Decorrido</span>
+                        <span id="detail-status" class="status-label">ESTADO</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-bar" id="detail-progress-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions-row">
+                <button class="btn-action primary-action" id="detail-complete-btn" onclick="app.completeTask()">
+                    <i class="ph-thin ph-check-circle"></i> Marcar como Concluída
+                </button>
+            </div>
+
+            <div class="actions-row two-cols">
+                <button class="btn-action secondary-action" id="detail-edit-btn" onclick="app.editTask()">
+                    <i class="ph-thin ph-pencil-simple"></i> Editar
+                </button>
+                <button class="btn-action danger-action" id="detail-delete-btn" onclick="app.deleteTask()">
+                    <i class="ph-thin ph-trash"></i> Excluir
+                </button>
+            </div>
+
+            <div class="info-card">
+                <h3 class="info-title">Descrição da Atividade</h3>
+                <p class="info-text" id="detail-obs">Sem observações.</p>
+            </div>
+        </div>
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

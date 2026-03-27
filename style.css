@@ -1,0 +1,633 @@
+/* Variáveis de Cor - Paleta Controle das Missões */
+:root {
+    --color-terracotta: #a85444; /* Cor Principal / Destaque / Botões / Crítico */
+    --color-terracotta-dark: #8a3f30;
+    --color-terracotta-light: #fbeae5;
+    
+    --color-beige: #f9f6f0; /* Fundo geral */
+    --color-beige-dark: #e8e2d8;
+    
+    --color-white: #ffffff; /* Fundo dos Cards */
+    
+    --color-black: #1f1a18; /* Texto principal */
+    --color-gray: #665f5b; /* Textos secundários, suporte */
+    --color-gray-light: #d1cbc5; /* Bordas e Divisores */
+    
+    /* Cores de Progresso e Alertas */
+    --color-green: #388a64; /* Seguro */
+    --color-yellow: #d1b138; /* Atenção (3 dias) */
+    --color-orange: #d97836; /* Alerta (2 dias) */
+    --color-red: #cc4242; /* Urgente (1 dia ou menos) */
+
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.05);
+    --shadow-card: 0 8px 30px rgba(168, 84, 68, 0.08);
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    
+    --font-family: 'Inter', sans-serif;
+}
+
+/* RESET GERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--color-beige);
+    color: var(--color-black);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+    /* Estilo para parecer um App */
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+#app-container {
+    width: 100%;
+    max-width: 1200px; /* Mudança para Desktop Misto */
+    background-color: var(--color-beige);
+    position: relative;
+    overflow-x: hidden;
+    min-height: 100vh;
+    box-shadow: 0 0 50px rgba(0,0,0,0.1); 
+    display: flex;
+    flex-direction: column;
+}
+
+/* CONTROLE DE VIEWS (SPA SIMPLES) */
+.view {
+    display: none;
+    animation: fadeIn 0.3s ease-in-out;
+    padding-bottom: 80px; /* Space for FAB or Nav */
+    min-height: 100vh;
+}
+.view.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================
+   TYPOGRAPHY & UTILS
+   ============================ */
+.highlight {
+    color: var(--color-terracotta);
+    font-weight: 700;
+}
+.content-padding {
+    padding: 24px;
+}
+
+/* ============================
+   VIEW: HOME
+   ============================ */
+.home-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 32px 24px 16px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--color-terracotta);
+}
+
+.subtitle {
+    font-size: 13px;
+    color: var(--color-gray);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    font-size: 28px;
+    color: var(--color-black);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.icon-btn:active {
+    color: var(--color-terracotta);
+}
+
+.summary {
+    padding: 16px 24px;
+}
+.summary-title {
+    font-size: 11px;
+    color: var(--color-gray);
+    letter-spacing: 1px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+.summary-headline {
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-black);
+}
+
+.filters-container {
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+.filters {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px; /* For scrollbar if needed */
+    scrollbar-width: none; /* Firefox */
+}
+.filters::-webkit-scrollbar {
+    display: none; /* Chrome */
+}
+
+.chip {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--color-gray-light);
+    background-color: transparent;
+    color: var(--color-gray);
+    font-family: var(--font-family);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+.chip.active {
+    background-color: var(--color-terracotta);
+    color: var(--color-white);
+    border-color: var(--color-terracotta);
+}
+
+.sort-dropdown button {
+    background: transparent;
+    border: none;
+    color: var(--color-gray);
+    font-family: inherit;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ACTIVITY CARDS */
+.activities-list {
+    padding: 0 24px 24px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.activity-card {
+    background-color: var(--color-white);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-card);
+    position: relative;
+    cursor: pointer;
+    border-left: 6px solid var(--color-gray-light); /* Default fallback */
+    transition: transform 0.2s;
+}
+.activity-card:active {
+    transform: scale(0.98);
+}
+
+/* Status variants for border */
+.activity-card.status-safe { border-left-color: var(--color-green); }
+.activity-card.status-attention { border-left-color: var(--color-yellow); }
+.activity-card.status-alert { border-left-color: var(--color-orange); }
+.activity-card.status-critical { border-left-color: var(--color-red); }
+.activity-card.status-completed { border-left-color: var(--color-gray-light); opacity: 0.6; }
+
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+.tag {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    background-color: var(--color-terracotta-light);
+    color: var(--color-terracotta);
+    letter-spacing: 0.5px;
+}
+
+/* Categorias diferentes ganham leves nuances (opcional) */
+.tag.fórum { background-color: #fbeae5; color: #a85444; }
+.tag.trabalho { background-color: #fff0d4; color: #b88a00; }
+.tag.prova { background-color: #e0f2fe; color: #0284c7; }
+.tag.outros { background-color: #f3f4f6; color: #4b5563; }
+
+
+.card-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--color-black);
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.deadline-info {
+    font-size: 12px;
+    color: var(--color-gray);
+}
+.deadline-info span {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-black);
+    margin-top: 2px;
+}
+
+.time-left {
+    font-size: 14px;
+    font-weight: 700;
+}
+/* Time left colors logic via JS inline styling or classes */
+
+/* Progress bar inside card */
+.mini-progress-track {
+    height: 8px;
+    background-color: var(--color-beige-dark);
+    border-radius: 4px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+.mini-progress-bar {
+    height: 100%;
+    border-radius: 4px;
+    width: 100%; /* Default filled or calculated */
+    transition: width 0.3s;
+}
+
+/* FAB */
+.fab-container {
+    position: fixed;
+    bottom: 24px;
+    right: 50%;
+    transform: translateX(50%); /* Centered layout for app block */
+    z-index: 100;
+}
+.fab {
+    background-color: var(--color-terracotta);
+    color: var(--color-white);
+    border: none;
+    border-radius: 30px;
+    padding: 16px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: var(--font-family);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+.fab i {
+    font-size: 20px;
+}
+.fab:active {
+    background-color: var(--color-terracotta-dark);
+    transform: scale(0.95);
+}
+
+/* ============================
+   SHARED & PAGE HEADER
+   ============================ */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+    padding-top: 40px; /* Status bar spacing */
+}
+.page-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+.back-btn {
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-white);
+    border-radius: 50%;
+    box-shadow: var(--shadow-soft);
+}
+
+/* ============================
+   VIEW: FORM
+   ============================ */
+.input-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+.input-group label {
+    font-size: 13px;
+    color: var(--color-gray);
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+.input-group input, 
+.input-group select, 
+.input-group textarea {
+    font-family: var(--font-family);
+    font-size: 15px;
+    padding: 14px 16px;
+    border: 1px solid var(--color-gray-light);
+    border-radius: var(--radius-md);
+    background-color: var(--color-white);
+    color: var(--color-black);
+    outline: none;
+    transition: border-color 0.2s;
+}
+.input-group input:focus, 
+.input-group select:focus, 
+.input-group textarea:focus {
+    border-color: var(--color-terracotta);
+}
+.input-row {
+    display: flex;
+    gap: 16px;
+}
+.half {
+    flex: 1;
+}
+
+/* Select Styling */
+.select-wrapper {
+    position: relative;
+}
+.select-wrapper select {
+    width: 100%;
+    appearance: none; /* remove default arrow */
+}
+.select-icon {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: var(--color-gray);
+    pointer-events: none;
+}
+
+.form-actions {
+    margin-top: 32px;
+}
+.btn-primary {
+    width: 100%;
+    background-color: var(--color-terracotta);
+    color: var(--color-white);
+    border: none;
+    padding: 16px;
+    border-radius: var(--radius-md);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: var(--shadow-soft);
+}
+.btn-primary:active {
+    background-color: var(--color-terracotta-dark);
+}
+
+
+/* ============================
+   VIEW: DETAILS
+   ============================ */
+.tag-category {
+    background-color: var(--color-white);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-gray);
+    border: 1px solid var(--color-gray-light);
+}
+
+.detail-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    line-height: 1.2;
+}
+
+.deadline-box {
+    background-color: var(--color-terracotta-light);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 24px;
+}
+.deadline-sub {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-terracotta);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+.deadline-highlight {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-black);
+    margin-bottom: 4px;
+}
+.deadline-exact {
+    font-size: 13px;
+    color: var(--color-gray);
+    margin-bottom: 16px;
+}
+
+.progress-container {
+    margin-top: 20px;
+}
+.progress-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--color-gray);
+}
+.status-label {
+    color: var(--color-black);
+}
+.progress-track {
+    height: 6px;
+    background-color: var(--color-white);
+    border-radius: 3px;
+    overflow: hidden;
+}
+.progress-bar {
+    height: 100%;
+    background-color: var(--color-terracotta);
+    border-radius: 3px;
+    width: 0%; /* Setted by JS */
+    transition: width 0.5s ease;
+}
+
+/* Action Buttons Grid */
+.actions-row {
+    margin-bottom: 16px;
+}
+.actions-row.two-cols {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+}
+.primary-action {
+    background-color: var(--color-terracotta);
+    color: var(--color-white);
+    border-color: var(--color-terracotta);
+}
+.secondary-action {
+    background-color: var(--color-white);
+    color: var(--color-black);
+    border-color: var(--color-gray-light);
+}
+.danger-action {
+    background-color: #fff0f0;
+    color: var(--color-red);
+    border-color: #ffd6d6;
+}
+
+.info-card {
+    background-color: var(--color-white);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    margin-top: 24px;
+    box-shadow: var(--shadow-soft);
+}
+.info-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+.info-text {
+    font-size: 14px;
+    color: var(--color-gray);
+    line-height: 1.6;
+    white-space: pre-wrap; /* Maintains newlines */
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--color-gray);
+}
+.empty-state i {
+    font-size: 48px;
+    color: var(--color-gray-light);
+    margin-bottom: 16px;
+}
+.empty-state p {
+    font-size: 14px;
+}
+
+/* Footer */
+.app-footer {
+    text-align: center;
+    padding: 32px 24px 100px; /* 100px bottom to avoid FAB overlap */
+    color: var(--color-gray-light);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* ============================
+   RESPONSIVIDADE (TABLET & DESKTOP)
+   ============================ */
+@media (min-width: 600px) {
+    .activities-list {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* 2 ou mais colunas dependendo do espaço */
+    }
+    
+    .home-header {
+        padding: 40px 32px 16px;
+    }
+    .summary, .filters-container, .activities-list {
+        padding-left: 32px;
+        padding-right: 32px;
+    }
+    
+    /* Centralizando Form e Detalhes para não esticar na tela toda */
+    #activity-form, .deadline-box, .info-card, .actions-row {
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .detail-title {
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+    }
+
+    #detail-tag {
+        margin: 0 auto;
+    }
+}
+
+@media (min-width: 1024px) {
+    .activities-list {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); /* Mais largas no PC */
+        gap: 24px;
+    }
+    
+    .home-header {
+        padding: 48px 40px 24px;
+    }
+    
+    .summary, .filters-container, .activities-list {
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+}
